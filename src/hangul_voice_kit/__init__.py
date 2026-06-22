@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from .adapters import from_generic_asr, from_whisper_segments
-from .packet import EvidencePacket, FrameEvidence, build_packet
+from .evidence_packet import EvidencePacket, FrameEvidence, build_packet
 from .glossary import GlossaryEntry, consistency_score, glossary_hits, parse_glossary_csv
 from .manifest import load_jsonl_manifest, summarize_manifest, validate_manifest
 from .metrics import alignment, character_error_rate, word_error_rate

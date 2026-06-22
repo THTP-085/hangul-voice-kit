@@ -1,7 +1,7 @@
 import json
 import pytest
 
-from hangul_voice_kit.packet import FrameEvidence, build_packet
+from hangul_voice_kit.evidence_packet import FrameEvidence, build_packet
 from hangul_voice_kit.models import TranscriptSegment
 
 
