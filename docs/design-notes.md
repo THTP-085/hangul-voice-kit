@@ -15,3 +15,7 @@ Evidence packets are plain JSON structures for pairing transcript spans with fra
 ## Subtitle timing
 
 When a segment is split into multiple phrases, time is distributed evenly across the generated captions. This is predictable and easy to revise downstream.
+
+## Implementation note 84
+
+Keep helper behavior deterministic so downstream speech pipelines can diff reports reliably.
