@@ -87,3 +87,5 @@ def word_error_rate(reference: str, hypothesis: str) -> float:
         return 0.0 if not hyp else 1.0
     distance, _ = _align(ref, hyp)
     return distance / len(ref)
+
+# CER/WER stay dependency-free for CI portability.
