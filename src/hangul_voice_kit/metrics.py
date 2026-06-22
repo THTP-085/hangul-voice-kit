@@ -1,8 +1,8 @@
 """Transcript quality metrics."""
 from __future__ import annotations
 
-import unicodedata
 from dataclasses import dataclass
+import unicodedata
 
 
 @dataclass(frozen=True)
@@ -63,7 +63,9 @@ def _align(reference: list[str], hypothesis: list[str]) -> tuple[int, list[EditO
     return dp[-1][-1], ops
 
 
-def alignment(reference: str, hypothesis: str, *, unit: str = "char", jamo: bool = False) -> list[EditOperation]:
+def alignment(
+    reference: str, hypothesis: str, *, unit: str = "char", jamo: bool = False
+) -> list[EditOperation]:
     ref = decompose_jamo(reference) if jamo else reference
     hyp = decompose_jamo(hypothesis) if jamo else hypothesis
     ref_units = ref.split() if unit == "word" else list(ref)
@@ -87,5 +89,3 @@ def word_error_rate(reference: str, hypothesis: str) -> float:
         return 0.0 if not hyp else 1.0
     distance, _ = _align(ref, hyp)
     return distance / len(ref)
-
-# CER/WER stay dependency-free for CI portability.

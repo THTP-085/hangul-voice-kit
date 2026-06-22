@@ -66,7 +66,14 @@ def captions_from_segments(
         for offset, phrase in enumerate(phrases):
             start = segment.start + step * offset
             end = segment.start + step * (offset + 1)
-            captions.append(Caption(len(captions) + 1, start, end, wrap_caption_text(phrase, line_chars=line_chars)))
+            captions.append(
+                Caption(
+                    len(captions) + 1,
+                    start,
+                    end,
+                    wrap_caption_text(phrase, line_chars=line_chars),
+                )
+            )
     return captions
 
 
@@ -106,5 +113,3 @@ def render_vtt(captions: Iterable[Caption]) -> str:
 
 ".join(blocks) + "
 "
-
-# Renderer helpers intentionally keep formatting deterministic.

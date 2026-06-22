@@ -12,5 +12,6 @@ def read_transcript(path: str | Path) -> TranscriptDocument:
 
 
 def write_transcript(path: str | Path, document: TranscriptDocument) -> None:
-    Path(path).write_text(json.dumps(document.to_dict(), ensure_ascii=False, indent=2) + "
+    payload = json.dumps(document.to_dict(), ensure_ascii=False, indent=2)
+    Path(path).write_text(payload + "
 ", encoding="utf-8")

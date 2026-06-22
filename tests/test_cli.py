@@ -22,6 +22,9 @@ def test_cli_normalize_output_file(tmp_path):
 
 def test_cli_segment_file(tmp_path, capsys):
     path = tmp_path / "t.json"
-    path.write_text('{"language":"ko","segments":[{"start":0,"end":1,"text":"안녕"}]}', encoding="utf-8")
+    path.write_text(
+        '{"language":"ko","segments":[{"start":0,"end":1,"text":"안녕"}]}',
+        encoding="utf-8",
+    )
     assert main(["segment", str(path)]) == 0
     assert "00:00:00,000" in capsys.readouterr().out

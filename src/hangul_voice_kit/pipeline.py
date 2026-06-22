@@ -25,5 +25,7 @@ def manifest_report(records: list[ManifestRecord]) -> dict[str, object]:
     return {"summary": summarize_manifest(records), "errors": validate_manifest(records)}
 
 
-def glossary_report(source: str, translated: str, entries: list[GlossaryEntry]) -> dict[str, object]:
+def glossary_report(
+    source: str, translated: str, entries: list[GlossaryEntry]
+) -> dict[str, object]:
     return consistency_score(source, translated, entries)

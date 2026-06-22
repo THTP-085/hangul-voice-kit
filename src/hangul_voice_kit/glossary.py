@@ -24,7 +24,8 @@ def parse_glossary_csv(text: str) -> list[GlossaryEntry]:
         target = (row.get("target") or "").strip()
         if not source or not target:
             continue
-        entries.append(GlossaryEntry(source=source, target=target, note=(row.get("note") or "").strip()))
+        note = (row.get("note") or "").strip()
+        entries.append(GlossaryEntry(source=source, target=target, note=note))
     return entries
 
 
@@ -32,11 +33,11 @@ def glossary_hits(text: str, entries: list[GlossaryEntry]) -> list[GlossaryEntry
     return [entry for entry in entries if entry.source in text or entry.target in text]
 
 
-def consistency_score(source_text: str, translated_text: str, entries: list[GlossaryEntry]) -> dict[str, object]:
+def consistency_score(
+    source_text: str, translated_text: str, entries: list[GlossaryEntry]
+) -> dict[str, object]:
     relevant = [entry for entry in entries if entry.source in source_text]
     matched = [entry for entry in relevant if entry.target in translated_text]
     missing = [entry for entry in relevant if entry.target not in translated_text]
     score = 1.0 if not relevant else len(matched) / len(relevant)
     return {"score": score, "matched": matched, "missing": missing}
-
-# TODO: consider case-folding rules for mixed English terms.

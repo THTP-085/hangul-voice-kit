@@ -45,7 +45,8 @@ def _cmd_metrics(args: argparse.Namespace) -> int:
 
 
 def _cmd_manifest(args: argparse.Namespace) -> int:
-    print(json.dumps(manifest_report(load_jsonl_manifest(args.path)), ensure_ascii=False, indent=2))
+    report = manifest_report(load_jsonl_manifest(args.path))
+    print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -59,23 +60,28 @@ def _cmd_glossary(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="hangul-voice-kit")
     sub = parser.add_subparsers(dest="command", required=True)
+
     normalize = sub.add_parser("normalize")
     normalize.add_argument("text", nargs="?")
     normalize.add_argument("--input")
     normalize.add_argument("--output")
     normalize.set_defaults(func=_cmd_normalize)
+
     segment = sub.add_parser("segment")
     segment.add_argument("input")
     segment.add_argument("--format", choices=["srt", "vtt"], default="srt")
     segment.add_argument("--output")
     segment.set_defaults(func=_cmd_segment)
+
     metrics = sub.add_parser("metrics")
     metrics.add_argument("reference")
     metrics.add_argument("hypothesis")
     metrics.set_defaults(func=_cmd_metrics)
+
     manifest = sub.add_parser("manifest-check")
     manifest.add_argument("path")
     manifest.set_defaults(func=_cmd_manifest)
+
     glossary = sub.add_parser("glossary-check")
     glossary.add_argument("glossary")
     glossary.add_argument("source")
