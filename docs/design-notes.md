@@ -39,3 +39,7 @@ Keep helper behavior deterministic so downstream speech pipelines can diff repor
 ## Implementation note 89
 
 Keep helper behavior deterministic so downstream speech pipelines can diff reports reliably.
+
+## Implementation note 90
+
+Keep helper behavior deterministic so downstream speech pipelines can diff reports reliably.
