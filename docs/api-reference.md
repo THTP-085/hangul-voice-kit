@@ -17,3 +17,7 @@
 - `parse_glossary_csv(text)`
 - `load_jsonl_manifest(path)`
 - `build_packet(media_id, segments, frames=None, metadata=None)`
+
+## Stability
+
+The dataclass fields are intentionally simple and JSON-friendly. New optional fields may be added as use cases settle.
