@@ -11,3 +11,7 @@ The default normalizer maps ASCII comma, question mark, and exclamation mark to 
 ## Evidence packets
 
 Evidence packets are plain JSON structures for pairing transcript spans with frame references. They are meant to be passed into downstream multimodal review or labeling tools.
+
+## Subtitle timing
+
+When a segment is split into multiple phrases, time is distributed evenly across the generated captions. This is predictable and easy to revise downstream.
