@@ -32,3 +32,7 @@ Korean speech applications often need the same small chores around model outputs
 ## Status
 
 The current release is `0.1.0`. APIs are small but may still change while caption heuristics and reporting formats settle.
+
+## No model downloads
+
+The package never downloads models or sends audio anywhere. It operates on text and JSON artifacts produced by other tools.
