@@ -106,3 +106,5 @@ def render_vtt(captions: Iterable[Caption]) -> str:
 
 ".join(blocks) + "
 "
+
+# Renderer helpers intentionally keep formatting deterministic.
