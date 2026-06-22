@@ -43,3 +43,8 @@ select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["hangul_voice_kit"]
+
+
+[tool.pytest.ini_options]
+addopts = "-ra --cov=hangul_voice_kit --cov-report=term-missing"
+testpaths = ["tests"]
