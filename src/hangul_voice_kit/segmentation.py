@@ -47,10 +47,8 @@ def wrap_caption_text(text: str, *, line_chars: int = 24) -> str:
     if current:
         lines.append(current)
     if len(lines) <= 2:
-        return "
-".join(lines)
-    return "
-".join([" ".join(lines[:-1]), lines[-1]])
+        return "\n".join(lines)
+    return "\n".join([" ".join(lines[:-1]), lines[-1]])
 
 
 def captions_from_segments(
@@ -92,13 +90,8 @@ def render_srt(captions: Iterable[Caption]) -> str:
     for caption in captions:
         start = _format_ts(caption.start, comma=True)
         end = _format_ts(caption.end, comma=True)
-        blocks.append(f"{caption.index}
-{start} --> {end}
-{caption.text}")
-    return "
-
-".join(blocks) + ("
-" if blocks else "")
+        blocks.append(f"{caption.index}\n{start} --> {end}\n{caption.text}")
+    return "\n\n".join(blocks) + ("\n" if blocks else "")
 
 
 def render_vtt(captions: Iterable[Caption]) -> str:
@@ -107,9 +100,5 @@ def render_vtt(captions: Iterable[Caption]) -> str:
     for caption in captions:
         start = _format_ts(caption.start, comma=False)
         end = _format_ts(caption.end, comma=False)
-        blocks.append(f"{start} --> {end}
-{caption.text}")
-    return "
-
-".join(blocks) + "
-"
+        blocks.append(f"{start} --> {end}\n{caption.text}")
+    return "\n\n".join(blocks) + "\n"

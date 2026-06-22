@@ -18,8 +18,7 @@ def _cmd_normalize(args: argparse.Namespace) -> int:
     text = Path(args.input).read_text(encoding="utf-8") if args.input else args.text
     output = normalize_text(text or "")
     if args.output:
-        Path(args.output).write_text(output + "
-", encoding="utf-8")
+        Path(args.output).write_text(output + "\n", encoding="utf-8")
     else:
         print(output)
     return 0
