@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from hangul_voice_kit import consistency_score, parse_glossary_csv
 
 entries = parse_glossary_csv(Path("examples/glossary.csv").read_text(encoding="utf-8"))
