@@ -38,3 +38,5 @@ def consistency_score(source_text: str, translated_text: str, entries: list[Glos
     missing = [entry for entry in relevant if entry.target not in translated_text]
     score = 1.0 if not relevant else len(matched) / len(relevant)
     return {"score": score, "matched": matched, "missing": missing}
+
+# TODO: consider case-folding rules for mixed English terms.
