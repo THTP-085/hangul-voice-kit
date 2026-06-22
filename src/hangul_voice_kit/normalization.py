@@ -20,8 +20,8 @@ def collapse_whitespace(text: str) -> str:
 def normalize_punctuation(text: str, *, korean_marks: bool = True) -> str:
     """Clean common ASR punctuation spacing artifacts."""
     text = collapse_whitespace(text)
-    text = _SPACE_BEFORE_PUNCT.sub(r"", text)
-    text = _SPACE_AFTER_OPEN.sub(r"", text)
+    text = _SPACE_BEFORE_PUNCT.sub(r"\1", text)
+    text = _SPACE_AFTER_OPEN.sub(r"\1", text)
     if korean_marks:
         text = text.translate(_ASCII_TO_KO)
     return text
