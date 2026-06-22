@@ -48,3 +48,7 @@ known-first-party = ["hangul_voice_kit"]
 [tool.pytest.ini_options]
 addopts = "-ra --cov=hangul_voice_kit --cov-report=term-missing"
 testpaths = ["tests"]
+
+[project.urls]
+Homepage = "https://github.com/THTP-085/hangul-voice-kit"
+Issues = "https://github.com/THTP-085/hangul-voice-kit/issues"
