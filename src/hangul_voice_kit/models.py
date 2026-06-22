@@ -1,4 +1,5 @@
 """Shared data models for transcripts, captions, manifests, and evidence packets."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

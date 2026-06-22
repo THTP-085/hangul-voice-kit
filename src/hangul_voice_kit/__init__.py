@@ -1,4 +1,5 @@
 """Utilities for Korean speech transcripts."""
+
 from __future__ import annotations
 
 from .adapters import from_generic_asr, from_whisper_segments

@@ -1,4 +1,5 @@
 """High-level helpers that combine the small modules."""
+
 from __future__ import annotations
 
 from .glossary import GlossaryEntry, consistency_score

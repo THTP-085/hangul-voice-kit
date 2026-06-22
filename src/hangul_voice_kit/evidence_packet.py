@@ -1,4 +1,5 @@
 """Multimodal evidence packet serialization."""
+
 from __future__ import annotations
 
 import json
