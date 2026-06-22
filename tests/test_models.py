@@ -18,5 +18,10 @@ def test_invalid_confidence():
 
 
 def test_document_text():
-    doc = TranscriptDocument(segments=(TranscriptSegment(0, 1, "안녕"), TranscriptSegment(1, 2, "세계")))
+    doc = TranscriptDocument(
+        segments=(
+            TranscriptSegment(0, 1, "안녕"),
+            TranscriptSegment(1, 2, "세계"),
+        )
+    )
     assert doc.text == "안녕 세계"

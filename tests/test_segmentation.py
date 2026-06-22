@@ -1,5 +1,11 @@
 from hangul_voice_kit.models import TranscriptSegment
-from hangul_voice_kit.segmentation import captions_from_segments, render_srt, render_vtt, split_phrases, wrap_caption_text
+from hangul_voice_kit.segmentation import (
+    captions_from_segments,
+    render_srt,
+    render_vtt,
+    split_phrases,
+    wrap_caption_text,
+)
 
 
 def test_split_phrases():
@@ -21,5 +27,4 @@ def test_vtt_header():
 
 
 def test_wrap_caption_text():
-    assert "
-" in wrap_caption_text("하나 둘 셋 넷 다섯", line_chars=6)
+    assert "\n" in wrap_caption_text("하나 둘 셋 넷 다섯", line_chars=6)
