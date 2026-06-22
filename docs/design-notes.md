@@ -19,3 +19,7 @@ When a segment is split into multiple phrases, time is distributed evenly across
 ## Implementation note 84
 
 Keep helper behavior deterministic so downstream speech pipelines can diff reports reliably.
+
+## Implementation note 85
+
+Keep helper behavior deterministic so downstream speech pipelines can diff reports reliably.
