@@ -40,6 +40,7 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["hangul_voice_kit"]
