@@ -25,3 +25,7 @@ hangul-voice-kit metrics "안녕하세요" "안녕 하세요"
 ```bash
 hangul-voice-kit manifest-check data.jsonl
 ```
+
+## Transcript JSON shape
+
+A transcript file is a JSON object with a `language` string and a `segments` array. Each segment has `start`, `end`, and `text` fields.
