@@ -33,3 +33,7 @@ A transcript file is a JSON object with a `language` string and a `segments` arr
 ## Glossary CSV
 
 Glossaries use `source,target,note` columns. Empty rows are ignored.
+
+## Manifest records
+
+Manifest records require `id`, `audio`, `text`, and `duration`. Optional fields include `language` and `speaker`.
