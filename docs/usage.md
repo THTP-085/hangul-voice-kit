@@ -29,3 +29,7 @@ hangul-voice-kit manifest-check data.jsonl
 ## Transcript JSON shape
 
 A transcript file is a JSON object with a `language` string and a `segments` array. Each segment has `start`, `end`, and `text` fields.
+
+## Glossary CSV
+
+Glossaries use `source,target,note` columns. Empty rows are ignored.
