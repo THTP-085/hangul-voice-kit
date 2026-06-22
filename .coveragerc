@@ -1,0 +1,7 @@
+[run]
+source = src/hangul_voice_kit
+branch = true
+
+[report]
+show_missing = true
+skip_covered = true
