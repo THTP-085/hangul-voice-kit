@@ -11,3 +11,5 @@
 ## v0.3.0
 
 - Planned: richer report generation for dataset QA workflows.
+
+Release notes are intentionally concise until the package has external users.
